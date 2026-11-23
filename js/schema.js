@@ -1,4 +1,4 @@
-var LAYER_NUMBER = 233
+var LAYER_NUMBER = 234
 
 var SCHEMA_GLOBAL = {
   "constructors": [
@@ -2409,7 +2409,7 @@ var SCHEMA_GLOBAL = {
       "type": "ChatFull"
     },
     {
-      "id": 3417810183,
+      "id": 1885799163,
       "predicate": "communityFull",
       "params": [
         {
@@ -2431,6 +2431,10 @@ var SCHEMA_GLOBAL = {
         {
           "name": "linked_peers",
           "type": "Vector<CommunityPeer>"
+        },
+        {
+          "name": "notify_settings",
+          "type": "flags.3?PeerNotifySettings"
         },
         {
           "name": "admins_count",
@@ -4831,7 +4835,7 @@ var SCHEMA_GLOBAL = {
       "type": "MessageAction"
     },
     {
-      "id": 2468997683,
+      "id": 888697961,
       "predicate": "messageActionGramTransfer",
       "params": [
         {
@@ -4857,6 +4861,10 @@ var SCHEMA_GLOBAL = {
         {
           "name": "comment",
           "type": "flags.0?string"
+        },
+        {
+          "name": "onramp_provider_name",
+          "type": "flags.2?string"
         }
       ],
       "type": "MessageAction"
@@ -4904,6 +4912,88 @@ var SCHEMA_GLOBAL = {
       "id": 3251827142,
       "predicate": "messageActionNoPaidMessagesTokenUsed",
       "params": [],
+      "type": "MessageAction"
+    },
+    {
+      "id": 1145726312,
+      "predicate": "messageActionStarGiftOnchainOffer",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "accepted",
+          "type": "flags.0?true"
+        },
+        {
+          "name": "declined",
+          "type": "flags.1?true"
+        },
+        {
+          "name": "cancelled",
+          "type": "flags.2?true"
+        },
+        {
+          "name": "expired",
+          "type": "flags.3?true"
+        },
+        {
+          "name": "settled",
+          "type": "flags.6?true"
+        },
+        {
+          "name": "buyer",
+          "type": "flags.7?true"
+        },
+        {
+          "name": "cancelling",
+          "type": "flags.8?true"
+        },
+        {
+          "name": "offer_id",
+          "type": "long"
+        },
+        {
+          "name": "gift",
+          "type": "StarGift"
+        },
+        {
+          "name": "amount",
+          "type": "long"
+        },
+        {
+          "name": "fee_bps",
+          "type": "int"
+        },
+        {
+          "name": "expires_at",
+          "type": "int"
+        },
+        {
+          "name": "offer_address",
+          "type": "string"
+        },
+        {
+          "name": "buyer_refund",
+          "type": "flags.4?long"
+        },
+        {
+          "name": "fine",
+          "type": "flags.5?long"
+        }
+      ],
+      "type": "MessageAction"
+    },
+    {
+      "id": 3842617723,
+      "predicate": "messageActionBotInvite",
+      "params": [
+        {
+          "name": "inviter_id",
+          "type": "long"
+        }
+      ],
       "type": "MessageAction"
     },
     {
@@ -5528,7 +5618,7 @@ var SCHEMA_GLOBAL = {
       "type": "PeerNotifySettings"
     },
     {
-      "id": 4101456375,
+      "id": 608290891,
       "predicate": "peerSettings",
       "params": [
         {
@@ -5618,6 +5708,14 @@ var SCHEMA_GLOBAL = {
         {
           "name": "photo_change_date",
           "type": "flags.18?int"
+        },
+        {
+          "name": "bot_inviter_id",
+          "type": "flags.19?long"
+        },
+        {
+          "name": "bot_owner_id",
+          "type": "flags.20?long"
         }
       ],
       "type": "PeerSettings"
@@ -6147,9 +6245,17 @@ var SCHEMA_GLOBAL = {
       "type": "contacts.Blocked"
     },
     {
-      "id": 364538944,
+      "id": 771611027,
       "predicate": "messages.dialogs",
       "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "topics",
+          "type": "flags.0?Vector<ForumTopic>"
+        },
         {
           "name": "dialogs",
           "type": "Vector<Dialog>"
@@ -6170,12 +6276,20 @@ var SCHEMA_GLOBAL = {
       "type": "messages.Dialogs"
     },
     {
-      "id": 1910543603,
+      "id": 3514069060,
       "predicate": "messages.dialogsSlice",
       "params": [
         {
+          "name": "flags",
+          "type": "#"
+        },
+        {
           "name": "count",
           "type": "int"
+        },
+        {
+          "name": "topics",
+          "type": "flags.0?Vector<ForumTopic>"
         },
         {
           "name": "dialogs",
@@ -6997,7 +7111,7 @@ var SCHEMA_GLOBAL = {
       "type": "Update"
     },
     {
-      "id": 277713951,
+      "id": 256790106,
       "predicate": "updateChannelTooLong",
       "params": [
         {
@@ -7011,6 +7125,14 @@ var SCHEMA_GLOBAL = {
         {
           "name": "pts",
           "type": "flags.0?int"
+        },
+        {
+          "name": "last_msg_id",
+          "type": "flags.1?int"
+        },
+        {
+          "name": "last_msg_date",
+          "type": "flags.1?int"
         }
       ],
       "type": "Update"
@@ -9989,9 +10111,17 @@ var SCHEMA_GLOBAL = {
       "type": "updates.Difference"
     },
     {
-      "id": 16030880,
+      "id": 3079653952,
       "predicate": "updates.difference",
       "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "topics",
+          "type": "flags.0?Vector<ForumTopic>"
+        },
         {
           "name": "new_messages",
           "type": "Vector<Message>"
@@ -10020,9 +10150,17 @@ var SCHEMA_GLOBAL = {
       "type": "updates.Difference"
     },
     {
-      "id": 2835028353,
+      "id": 130363219,
       "predicate": "updates.differenceSlice",
       "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "topics",
+          "type": "flags.0?Vector<ForumTopic>"
+        },
         {
           "name": "new_messages",
           "type": "Vector<Message>"
@@ -10502,6 +10640,10 @@ var SCHEMA_GLOBAL = {
         {
           "name": "force_try_ipv6",
           "type": "flags.14?true"
+        },
+        {
+          "name": "fpnv_allowed",
+          "type": "flags.17?true"
         },
         {
           "name": "date",
@@ -13683,7 +13825,7 @@ var SCHEMA_GLOBAL = {
       "type": "updates.ChannelDifference"
     },
     {
-      "id": 2763835134,
+      "id": 364083073,
       "predicate": "updates.channelDifferenceTooLong",
       "params": [
         {
@@ -13697,6 +13839,10 @@ var SCHEMA_GLOBAL = {
         {
           "name": "timeout",
           "type": "flags.1?int"
+        },
+        {
+          "name": "topics",
+          "type": "flags.2?Vector<ForumTopic>"
         },
         {
           "name": "dialog",
@@ -13718,7 +13864,7 @@ var SCHEMA_GLOBAL = {
       "type": "updates.ChannelDifference"
     },
     {
-      "id": 543450958,
+      "id": 3533562173,
       "predicate": "updates.channelDifference",
       "params": [
         {
@@ -13736,6 +13882,10 @@ var SCHEMA_GLOBAL = {
         {
           "name": "timeout",
           "type": "flags.1?int"
+        },
+        {
+          "name": "topics",
+          "type": "flags.2?Vector<ForumTopic>"
         },
         {
           "name": "new_messages",
@@ -15482,9 +15632,17 @@ var SCHEMA_GLOBAL = {
       "type": "InlineBotSwitchPM"
     },
     {
-      "id": 863093588,
+      "id": 2806641637,
       "predicate": "messages.peerDialogs",
       "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "topics",
+          "type": "flags.0?Vector<ForumTopic>"
+        },
         {
           "name": "dialogs",
           "type": "Vector<Dialog>"
@@ -15634,7 +15792,7 @@ var SCHEMA_GLOBAL = {
       "type": "contacts.TopPeers"
     },
     {
-      "id": 453805082,
+      "id": 583289800,
       "predicate": "draftMessageEmpty",
       "params": [
         {
@@ -15644,12 +15802,16 @@ var SCHEMA_GLOBAL = {
         {
           "name": "date",
           "type": "flags.0?int"
+        },
+        {
+          "name": "ai_style",
+          "type": "flags.1?InputAiComposeStyle"
         }
       ],
       "type": "DraftMessage"
     },
     {
-      "id": 1627271828,
+      "id": 2628900090,
       "predicate": "draftMessage",
       "params": [
         {
@@ -15695,6 +15857,10 @@ var SCHEMA_GLOBAL = {
         {
           "name": "rich_message",
           "type": "flags.9?RichMessage"
+        },
+        {
+          "name": "ai_style",
+          "type": "flags.10?InputAiComposeStyle"
         }
       ],
       "type": "DraftMessage"
@@ -17070,9 +17236,17 @@ var SCHEMA_GLOBAL = {
       "type": "PageBlock"
     },
     {
-      "id": 242108356,
+      "id": 638843030,
       "predicate": "pageBlockBlockquoteBlocks",
       "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "collapsed",
+          "type": "flags.0?true"
+        },
         {
           "name": "blocks",
           "type": "Vector<PageBlock>"
@@ -26089,7 +26263,7 @@ var SCHEMA_GLOBAL = {
       "type": "ForumTopic"
     },
     {
-      "id": 913709011,
+      "id": 2848878229,
       "predicate": "messages.forumTopics",
       "params": [
         {
@@ -26099,6 +26273,10 @@ var SCHEMA_GLOBAL = {
         {
           "name": "order_by_create_date",
           "type": "flags.0?true"
+        },
+        {
+          "name": "top_icons",
+          "type": "flags.1?Vector<long>"
         },
         {
           "name": "count",
@@ -30611,7 +30789,7 @@ var SCHEMA_GLOBAL = {
       "type": "StarGift"
     },
     {
-      "id": 2247141837,
+      "id": 2267103634,
       "predicate": "starGiftUnique",
       "params": [
         {
@@ -30637,6 +30815,26 @@ var SCHEMA_GLOBAL = {
         {
           "name": "crafted",
           "type": "flags.15?true"
+        },
+        {
+          "name": "onchain_sale",
+          "type": "flags.17?true"
+        },
+        {
+          "name": "fixed_sale",
+          "type": "flags.19?true"
+        },
+        {
+          "name": "my_sale",
+          "type": "flags.21?true"
+        },
+        {
+          "name": "offer_min_amount",
+          "type": "flags.18?long"
+        },
+        {
+          "name": "fee_bps",
+          "type": "flags.20?int"
         },
         {
           "name": "id",
@@ -34559,6 +34757,17 @@ var SCHEMA_GLOBAL = {
       "type": "WalletTransactionPeer"
     },
     {
+      "id": 1257549816,
+      "predicate": "walletTransactionPeerOnchainGift",
+      "params": [
+        {
+          "name": "action",
+          "type": "WalletOnchainGiftAction"
+        }
+      ],
+      "type": "WalletTransactionPeer"
+    },
+    {
       "id": 2502803779,
       "predicate": "walletTransaction",
       "params": [
@@ -34585,6 +34794,10 @@ var SCHEMA_GLOBAL = {
         {
           "name": "comment_encrypted",
           "type": "flags.6?true"
+        },
+        {
+          "name": "suspected_spam",
+          "type": "flags.8?true"
         },
         {
           "name": "id",
@@ -35385,6 +35598,377 @@ var SCHEMA_GLOBAL = {
         }
       ],
       "type": "messages.WidgetPublicData"
+    },
+    {
+      "id": 4180849965,
+      "predicate": "walletOnchainGiftActionBuy",
+      "params": [],
+      "type": "WalletOnchainGiftAction"
+    },
+    {
+      "id": 2584227726,
+      "predicate": "walletOnchainGiftActionDelist",
+      "params": [],
+      "type": "WalletOnchainGiftAction"
+    },
+    {
+      "id": 1208637885,
+      "predicate": "walletOnchainGiftActionChangePrice",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "old_price",
+          "type": "flags.0?long"
+        },
+        {
+          "name": "new_price",
+          "type": "long"
+        }
+      ],
+      "type": "WalletOnchainGiftAction"
+    },
+    {
+      "id": 3843019278,
+      "predicate": "walletOnchainGiftActionOfferCreate",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "offer_address",
+          "type": "string"
+        },
+        {
+          "name": "counterparty_address",
+          "type": "flags.0?string"
+        },
+        {
+          "name": "price",
+          "type": "long"
+        },
+        {
+          "name": "amount",
+          "type": "long"
+        },
+        {
+          "name": "service_fee",
+          "type": "long"
+        },
+        {
+          "name": "expires_at",
+          "type": "flags.1?int"
+        }
+      ],
+      "type": "WalletOnchainGiftAction"
+    },
+    {
+      "id": 4107669064,
+      "predicate": "walletOnchainGiftActionOfferAccept",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "buyer",
+          "type": "flags.0?true"
+        },
+        {
+          "name": "offer_address",
+          "type": "string"
+        },
+        {
+          "name": "counterparty_address",
+          "type": "string"
+        },
+        {
+          "name": "price",
+          "type": "long"
+        },
+        {
+          "name": "service_fee",
+          "type": "long"
+        }
+      ],
+      "type": "WalletOnchainGiftAction"
+    },
+    {
+      "id": 1707653005,
+      "predicate": "walletOnchainGiftActionOfferCancel",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "offer_address",
+          "type": "string"
+        },
+        {
+          "name": "counterparty_address",
+          "type": "flags.0?string"
+        },
+        {
+          "name": "price",
+          "type": "flags.1?long"
+        },
+        {
+          "name": "refund_amount",
+          "type": "long"
+        },
+        {
+          "name": "fine",
+          "type": "flags.2?long"
+        }
+      ],
+      "type": "WalletOnchainGiftAction"
+    },
+    {
+      "id": 3316143340,
+      "predicate": "walletOnchainGiftActionOfferDecline",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "offer_address",
+          "type": "string"
+        },
+        {
+          "name": "counterparty_address",
+          "type": "flags.0?string"
+        },
+        {
+          "name": "price",
+          "type": "flags.1?long"
+        },
+        {
+          "name": "refund_amount",
+          "type": "long"
+        }
+      ],
+      "type": "WalletOnchainGiftAction"
+    },
+    {
+      "id": 3666185936,
+      "predicate": "walletOnchainGiftActionOfferExpire",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "offer_address",
+          "type": "string"
+        },
+        {
+          "name": "counterparty_address",
+          "type": "flags.0?string"
+        },
+        {
+          "name": "price",
+          "type": "flags.1?long"
+        },
+        {
+          "name": "refund_amount",
+          "type": "long"
+        }
+      ],
+      "type": "WalletOnchainGiftAction"
+    },
+    {
+      "id": 1024677616,
+      "predicate": "payments.starGiftOnchainSalePayload",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "gasless_available",
+          "type": "flags.0?true"
+        },
+        {
+          "name": "nft_address",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "long"
+        },
+        {
+          "name": "payload",
+          "type": "bytes"
+        }
+      ],
+      "type": "payments.StarGiftOnchainSalePayload"
+    },
+    {
+      "id": 2197406391,
+      "predicate": "payments.starGiftOnchainFixedSalePayload",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "sale_address",
+          "type": "string"
+        },
+        {
+          "name": "messages",
+          "type": "Vector<payments.StarGiftOnchainOfferTxMessage>"
+        },
+        {
+          "name": "gasless_messages",
+          "type": "flags.0?Vector<payments.StarGiftOnchainOfferTxMessage>"
+        }
+      ],
+      "type": "payments.StarGiftOnchainSalePayload"
+    },
+    {
+      "id": 148300917,
+      "predicate": "payments.starGiftOnchainOfferTxInitState",
+      "params": [
+        {
+          "name": "code",
+          "type": "bytes"
+        },
+        {
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "type": "payments.StarGiftOnchainOfferTxInitState"
+    },
+    {
+      "id": 2291959317,
+      "predicate": "payments.starGiftOnchainOfferTxMessage",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "destination",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "long"
+        },
+        {
+          "name": "mode",
+          "type": "int"
+        },
+        {
+          "name": "body",
+          "type": "bytes"
+        },
+        {
+          "name": "init_state",
+          "type": "flags.0?payments.StarGiftOnchainOfferTxInitState"
+        }
+      ],
+      "type": "payments.StarGiftOnchainOfferTxMessage"
+    },
+    {
+      "id": 4267082191,
+      "predicate": "payments.starGiftOnchainOfferTx",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "offer_id",
+          "type": "long"
+        },
+        {
+          "name": "offer_address",
+          "type": "string"
+        },
+        {
+          "name": "expires_at",
+          "type": "int"
+        },
+        {
+          "name": "message",
+          "type": "payments.StarGiftOnchainOfferTxMessage"
+        },
+        {
+          "name": "gasless_message",
+          "type": "flags.3?payments.StarGiftOnchainOfferTxMessage"
+        },
+        {
+          "name": "rent_budget",
+          "type": "flags.0?long"
+        },
+        {
+          "name": "execution_allowance",
+          "type": "flags.0?long"
+        },
+        {
+          "name": "forward_amount",
+          "type": "flags.1?long"
+        },
+        {
+          "name": "fine",
+          "type": "flags.2?long"
+        }
+      ],
+      "type": "payments.StarGiftOnchainOfferTx"
+    },
+    {
+      "id": 2820735472,
+      "predicate": "inputAiComposeStyle",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "emojify",
+          "type": "flags.2?true"
+        },
+        {
+          "name": "proofread",
+          "type": "flags.3?true"
+        },
+        {
+          "name": "tone",
+          "type": "flags.0?InputAiComposeTone"
+        },
+        {
+          "name": "to_lang",
+          "type": "flags.1?string"
+        }
+      ],
+      "type": "InputAiComposeStyle"
+    },
+    {
+      "id": 12676885,
+      "predicate": "transcriptionModel",
+      "params": [
+        {
+          "name": "document",
+          "type": "Document"
+        },
+        {
+          "name": "languages",
+          "type": "Vector<string>"
+        },
+        {
+          "name": "version",
+          "type": "int"
+        }
+      ],
+      "type": "TranscriptionModel"
     }
   ],
   "methods": [
@@ -43487,7 +44071,7 @@ var SCHEMA_GLOBAL = {
       "type": "Updates"
     },
     {
-      "id": 1000635391,
+      "id": 3331072410,
       "method": "messages.getForumTopics",
       "params": [
         {
@@ -43501,6 +44085,14 @@ var SCHEMA_GLOBAL = {
         {
           "name": "q",
           "type": "flags.0?string"
+        },
+        {
+          "name": "icon_emoji_id",
+          "type": "flags.1?long"
+        },
+        {
+          "name": "closed",
+          "type": "flags.2?Bool"
         },
         {
           "name": "offset_date",
@@ -44293,6 +44885,32 @@ var SCHEMA_GLOBAL = {
         }
       ],
       "type": "Vector<string>"
+    },
+    {
+      "id": 498593787,
+      "method": "messages.inviteUsersToBot",
+      "params": [
+        {
+          "name": "bot",
+          "type": "InputUser"
+        },
+        {
+          "name": "users",
+          "type": "Vector<InputUser>"
+        }
+      ],
+      "type": "Bool"
+    },
+    {
+      "id": 136274721,
+      "method": "messages.getTranscriptionModels",
+      "params": [
+        {
+          "name": "version",
+          "type": "int"
+        }
+      ],
+      "type": "Vector<TranscriptionModel>"
     },
     {
       "id": 3990128682,
@@ -47488,6 +48106,14 @@ var SCHEMA_GLOBAL = {
           "type": "flags.5?true"
         },
         {
+          "name": "ton_only",
+          "type": "flags.6?true"
+        },
+        {
+          "name": "fragment_only",
+          "type": "flags.7?true"
+        },
+        {
           "name": "attributes_hash",
           "type": "flags.0?long"
         },
@@ -48029,6 +48655,146 @@ var SCHEMA_GLOBAL = {
         }
       ],
       "type": "Bool"
+    },
+    {
+      "id": 1461184265,
+      "method": "payments.withdrawStarsRevenueToWallet",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "ton",
+          "type": "flags.0?true"
+        },
+        {
+          "name": "peer",
+          "type": "InputPeer"
+        },
+        {
+          "name": "amount",
+          "type": "flags.1?long"
+        },
+        {
+          "name": "tmp_password",
+          "type": "bytes"
+        }
+      ],
+      "type": "Bool"
+    },
+    {
+      "id": 1551278953,
+      "method": "payments.buyStarGiftOnchain",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "show_name",
+          "type": "flags.2?true"
+        },
+        {
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "name": "expected_amount",
+          "type": "long"
+        },
+        {
+          "name": "peer",
+          "type": "flags.0?InputPeer"
+        },
+        {
+          "name": "message",
+          "type": "flags.1?TextWithEntities"
+        }
+      ],
+      "type": "payments.StarGiftOnchainSalePayload"
+    },
+    {
+      "id": 3259032527,
+      "method": "payments.updateStarGiftOnchainPrice",
+      "params": [
+        {
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "long"
+        }
+      ],
+      "type": "payments.StarGiftOnchainSalePayload"
+    },
+    {
+      "id": 2723105082,
+      "method": "payments.cancelStarGiftOnchainSale",
+      "params": [
+        {
+          "name": "slug",
+          "type": "string"
+        }
+      ],
+      "type": "payments.StarGiftOnchainSalePayload"
+    },
+    {
+      "id": 3044905022,
+      "method": "payments.sendStarGiftOnchainOffer",
+      "params": [
+        {
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "long"
+        },
+        {
+          "name": "duration",
+          "type": "int"
+        },
+        {
+          "name": "random_id",
+          "type": "long"
+        }
+      ],
+      "type": "payments.StarGiftOnchainOfferTx"
+    },
+    {
+      "id": 4223311582,
+      "method": "payments.acceptStarGiftOnchainOffer",
+      "params": [
+        {
+          "name": "offer_msg_id",
+          "type": "int"
+        }
+      ],
+      "type": "payments.StarGiftOnchainOfferTx"
+    },
+    {
+      "id": 1511098022,
+      "method": "payments.declineStarGiftOnchainOffer",
+      "params": [
+        {
+          "name": "offer_msg_id",
+          "type": "int"
+        }
+      ],
+      "type": "Updates"
+    },
+    {
+      "id": 470989500,
+      "method": "payments.cancelStarGiftOnchainOffer",
+      "params": [
+        {
+          "name": "offer_msg_id",
+          "type": "int"
+        }
+      ],
+      "type": "payments.StarGiftOnchainOfferTx"
     },
     {
       "id": 2418125671,
@@ -50529,6 +51295,25 @@ var SCHEMA_GLOBAL = {
         }
       ],
       "type": "AiComposeToneExample"
+    },
+    {
+      "id": 1570322880,
+      "method": "aicompose.setChatStyle",
+      "params": [
+        {
+          "name": "flags",
+          "type": "#"
+        },
+        {
+          "name": "peer",
+          "type": "InputPeer"
+        },
+        {
+          "name": "style",
+          "type": "flags.0?InputAiComposeStyle"
+        }
+      ],
+      "type": "Bool"
     },
     {
       "id": 2788710892,
